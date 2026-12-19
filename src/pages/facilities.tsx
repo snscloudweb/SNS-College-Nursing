@@ -24,7 +24,7 @@ export const FacilitiesPage = () => {
                 <!-- Swimming Pool -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy.png" alt="Swimming Pool" class="w-full h-full object-cover">
+                        <img src="/assets/images/pool.png" alt="Swimming Pool" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Swimming Pool</h3>
@@ -35,7 +35,7 @@ export const FacilitiesPage = () => {
                 <!-- Indoor Cricket -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy 2.png" alt="Indoor Cricket Center" class="w-full h-full object-cover">
+                        <img src="/assets/images/indoor cricket.png" alt="Indoor Cricket Center" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Indoor Cricket Center</h3>
@@ -46,7 +46,7 @@ export const FacilitiesPage = () => {
                 <!-- Fitness Center -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy 7.png" alt="Fitness Center" class="w-full h-full object-cover">
+                        <img src="/assets/images/Fitness.png" alt="Fitness Center" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Fitness Center</h3>
@@ -57,7 +57,7 @@ export const FacilitiesPage = () => {
                 <!-- Music Studio -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy 2.png" alt="Music Studio" class="w-full h-full object-cover">
+                        <img src="/assets/images/music.png" alt="Music Studio" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Music Studio</h3>
@@ -68,7 +68,7 @@ export const FacilitiesPage = () => {
                 <!-- Dance Studio -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy 3.png" alt="Beats Dance Studio" class="w-full h-full object-cover">
+                        <img src="/assets/images/dance.png" alt="Beats Dance Studio" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Dance Studio</h3>
@@ -79,7 +79,7 @@ export const FacilitiesPage = () => {
                 <!-- Art Room -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy 3.png" alt="Art Studio" class="w-full h-full object-cover">
+                        <img src="/assets/images/art.png" alt="Art Studio" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Art Studio</h3>
@@ -90,7 +90,7 @@ export const FacilitiesPage = () => {
                 <!-- Bioskop Theater -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy.png" alt="Bioskop Theater" class="w-full h-full object-cover">
+                        <img src="/assets/images/theatre.png" alt="Bioskop Theater" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Bioskop Theater</h3>
@@ -101,7 +101,7 @@ export const FacilitiesPage = () => {
                 <!-- Gaming Arena -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy 7.png" alt="Gaming Arena" class="w-full h-full object-cover">
+                        <img src="/assets/images/Gaming Area.png" alt="Gaming Arena" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Gaming Arena</h3>
@@ -112,7 +112,7 @@ export const FacilitiesPage = () => {
                 <!-- Rooftop Restaurant -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-48 bg-gray-200 overflow-hidden">
-                        <img src="/assets/images/image copy 5.png" alt="Rooftop Dinning" class="w-full h-full object-cover">
+                        <img src="/assets/images/rooftop dining.png" alt="Rooftop Dinning" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl mb-2">Rooftop Dinning</h3>

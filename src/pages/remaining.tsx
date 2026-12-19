@@ -459,7 +459,7 @@ export const InnovationPage = () => {
                     <!-- Deloitte -->
                     <div class="bg-white rounded-xl p-6 text-center card-hover shadow-lg border border-gray-100">
                         <div class="w-16 h-16 bg-white border border-gray-200 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg p-3">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Deloitte.svg" alt="Deloitte" class="w-full h-full object-contain">
+                            <img src="https://logo.clearbit.com/deloitte.com" alt="Deloitte" class="w-full h-full object-contain">
                         </div>
                         <h4 class="font-bold text-lg text-gray-900">Deloitte</h4>
                         <p class="text-xs text-gray-600 mt-1">Big 4 Consulting</p>
@@ -468,7 +468,7 @@ export const InnovationPage = () => {
                     <!-- JP Morgan -->
                     <div class="bg-white rounded-xl p-6 text-center card-hover shadow-lg border border-gray-100">
                         <div class="w-16 h-16 bg-white border border-gray-200 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg p-3">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/J_P_Morgan_Logo_2008_1.svg" alt="JP Morgan" class="w-full h-full object-contain">
+                            <img src="https://logo.clearbit.com/jpmorganchase.com" alt="JP Morgan" class="w-full h-full object-contain">
                         </div>
                         <h4 class="font-bold text-lg text-gray-900">JP Morgan</h4>
                         <p class="text-xs text-gray-600 mt-1">Investment Banking</p>

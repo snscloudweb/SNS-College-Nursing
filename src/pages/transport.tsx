@@ -6,7 +6,7 @@ export const TransportPage = () => {
     ${PageHeader(
         'Our Transport Services',
         'Safe, comfortable, and punctual transportation for our students',
-        '/assets/images/image copy 16.png',
+        '/assets/images/transport.png',
         'Transport'
     )}
 

@@ -20,7 +20,7 @@ export const GalleryPage = () => {
                 <!-- Clinical Training 1 -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-xl card-hover">
                     <div class="h-64 relative overflow-hidden">
-                        <img src="/assets/images/gallery-clinical-1.jpg" alt="Hands-on Clinical Training" class="w-full h-full object-cover">
+                        <img src="/assets/images/simulated-practice.jpg" alt="Hands-on Clinical Training" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
                     </div>
                     <div class="p-6">
@@ -129,7 +129,7 @@ export const GalleryPage = () => {
                 <!-- Nutrition Lab -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                     <div class="h-56 overflow-hidden bg-gray-200 relative">
-                        <img src="/assets/images/nursing-lab-1.jpg" alt="Nutrition Lab" class="w-full h-full object-cover">
+                        <img src="/assets/images/nutrition lab.png" alt="Nutrition Lab" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 text-center">
                         <h3 class="text-xl font-bold mb-2">Nutrition Lab</h3>
@@ -140,7 +140,7 @@ export const GalleryPage = () => {
                 <!-- Anatomy Lab -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                     <div class="h-56 overflow-hidden bg-gray-200 relative">
-                        <img src="/assets/images/nursing-hero-group.jpg" alt="Anatomy Lab" class="w-full h-full object-cover">
+                        <img src="/assets/images/Anatomy Lab.png" alt="Anatomy Lab" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 text-center">
                         <h3 class="text-xl font-bold mb-2">Anatomy Lab</h3>
@@ -154,7 +154,7 @@ export const GalleryPage = () => {
                 <!-- Microbiology Lab -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                     <div class="h-56 overflow-hidden bg-gray-200 relative">
-                        <img src="/assets/images/facilities_hero.png" alt="Microbiology Lab" class="w-full h-full object-cover">
+                        <img src="/assets/images/Microbiology Lab.png" alt="Microbiology Lab" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 text-center">
                         <h3 class="text-xl font-bold mb-2">Microbiology Lab</h3>
@@ -165,7 +165,7 @@ export const GalleryPage = () => {
                 <!-- OBG and Pediatrics Lab -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                     <div class="h-56 overflow-hidden bg-gray-200 relative">
-                        <img src="/assets/images/nursing-lab-1.jpg" alt="OBG and Pediatrics Lab" class="w-full h-full object-cover">
+                        <img src="/assets/images/OBG and Pediatrics Lab.jpg" alt="OBG and Pediatrics Lab" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 text-center">
                         <h3 class="text-xl font-bold mb-2">OBG and Pediatrics Lab</h3>
