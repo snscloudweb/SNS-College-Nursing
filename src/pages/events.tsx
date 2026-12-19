@@ -5,7 +5,7 @@ export const EventsPage = () => {
     ${PageHeader(
         'Events & Celebrations',
         'Fostering community, professional growth, and cultural heritage at SNS College of Nursing',
-        '/static/images/events_hero.png',
+        '/assets/images/events_hero.png',
         'Campus Life'
     )}
 
@@ -17,7 +17,7 @@ export const EventsPage = () => {
                 <!-- Event 1: Lamp Lighting Ceremony -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-64 bg-gray-200 overflow-hidden relative">
-                         <img src="/static/images/events_hero.png" alt="Lamp Lighting Ceremony" class="w-full h-full object-cover">
+                         <img src="/assets/images/events_hero.png" alt="Lamp Lighting Ceremony" class="w-full h-full object-cover">
                          <div class="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">Professional</div>
                     </div>
                     <div class="p-8">
@@ -34,7 +34,7 @@ export const EventsPage = () => {
                 <!-- Event 2: Health Camps & Community Service -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-64 bg-gray-200 overflow-hidden relative">
-                         <img src="/static/images/clinical_hero.png" alt="Health Camp" class="w-full h-full object-cover">
+                         <img src="/assets/images/nursing-hero-group.jpg" alt="Health Camp" class="w-full h-full object-cover">
                          <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs font-bold">Community</div>
                     </div>
                     <div class="p-8">
@@ -51,7 +51,7 @@ export const EventsPage = () => {
                 <!-- Event 3: Cultural Fest -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group hover:-translate-y-2 transition duration-300">
                     <div class="h-64 bg-gray-200 overflow-hidden relative">
-                         <img src="/static/images/sports_hero.png" alt="Cultural Fest" class="w-full h-full object-cover">
+                         <img src="/assets/images/events_hero.png" alt="Cultural Fest" class="w-full h-full object-cover">
                          <div class="absolute top-4 left-4 bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-bold">Cultural</div>
                     </div>
                     <div class="p-8">
@@ -94,7 +94,7 @@ export const EventsPage = () => {
                     </ul>
                 </div>
                 <div class="rounded-3xl overflow-hidden shadow-2xl">
-                     <img src="/static/images/innovation_hero.png" alt="Workshops at SNS Nursing" class="w-full h-auto">
+                     <img src="/assets/images/facilities_hero.png" alt="Workshops at SNS Nursing" class="w-full h-auto">
                 </div>
             </div>
         </div>

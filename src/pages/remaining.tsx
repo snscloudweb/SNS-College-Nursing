@@ -1,12 +1,175 @@
 import { PageHeader } from '../components/page-header'
 
+const AdmissionEnquiryForm = (prefix: string) => `
+    <form id="${prefix}-form" class="space-y-4">
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Name <span class="text-red-500">*</span></label>
+            <input type="text" name="name" required placeholder="Enter your full name"
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition text-gray-900 bg-gray-50">
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Phone <span class="text-red-500">*</span></label>
+            <input type="tel" id="${prefix}-phone" name="phone" required placeholder="Enter 10-digit WhatsApp number"
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition text-gray-900 bg-gray-50">
+        </div>
+        <button type="button" id="${prefix}-send-otp"
+            class="w-full py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fab fa-whatsapp text-lg"></i> Get OTP on WhatsApp
+        </button>
+        <div id="${prefix}-otp-row" class="hidden">
+            <label class="block text-sm font-semibold text-gray-700 mb-1">OTP <span class="text-red-500">*</span></label>
+            <div class="flex gap-2">
+                <input type="text" id="${prefix}-otp" placeholder="Enter 6-digit OTP"
+                    class="flex-1 px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition text-gray-900 bg-gray-50">
+                <button type="button" id="${prefix}-verify-otp"
+                    class="px-4 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm whitespace-nowrap transition">
+                    Verify OTP
+                </button>
+            </div>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Institution <span class="text-red-500">*</span></label>
+            <select name="institution" required
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition text-gray-900 bg-gray-50">
+                <option value="SNS College of Nursing">SNS College of Nursing</option>
+                <option value="SNS College of Technology">SNS College of Technology</option>
+                <option value="SNS College of Engineering">SNS College of Engineering</option>
+                <option value="SNS College of Pharmacy">SNS College of Pharmacy</option>
+                <option value="SNS College of Allied Health Sciences">SNS College of Allied Health Sciences</option>
+                <option value="SNS College of Physiotherapy">SNS College of Physiotherapy</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Enquiry-Purpose <span class="text-red-500">*</span></label>
+            <input type="text" name="purpose" required placeholder="Enter enquiry purpose (e.g. B.Sc. Nursing Admission)"
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition text-gray-900 bg-gray-50">
+        </div>
+        <div id="${prefix}-status" class="text-sm font-semibold hidden"></div>
+        <button type="submit"
+            class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-4 rounded-xl text-base shadow-lg transition uppercase tracking-wide">
+            APPLY NOW!
+        </button>
+    </form>
+    <script>
+        (function() {
+            const form = document.getElementById('${prefix}-form');
+            const phoneEl = document.getElementById('${prefix}-phone');
+            const sendBtn = document.getElementById('${prefix}-send-otp');
+            const otpRow = document.getElementById('${prefix}-otp-row');
+            const otpEl = document.getElementById('${prefix}-otp');
+            const verifyBtn = document.getElementById('${prefix}-verify-otp');
+            const statusEl = document.getElementById('${prefix}-status');
+            let otpVerified = false;
+
+            function setStatus(msg, ok) {
+                statusEl.textContent = msg;
+                statusEl.className = 'text-sm font-semibold ' + (ok ? 'text-green-600' : 'text-red-600');
+                statusEl.classList.remove('hidden');
+            }
+
+            sendBtn.addEventListener('click', async () => {
+                const phone = phoneEl.value.replace(/\\D/g, '').slice(-10);
+                if (!/^\\d{10}$/.test(phone)) {
+                    setStatus('Please enter a valid 10-digit WhatsApp number.', false);
+                    phoneEl.focus();
+                    return;
+                }
+                sendBtn.disabled = true;
+                try {
+                    const res = await fetch('/api/send-otp', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ phone })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        otpRow.classList.remove('hidden');
+                        setStatus(data.development ? 'OTP (dev): ' + data.otp : 'OTP sent to your WhatsApp.', true);
+                    } else {
+                        setStatus(data.message || 'Failed to send OTP.', false);
+                    }
+                } catch {
+                    setStatus('Network error sending OTP.', false);
+                } finally {
+                    sendBtn.disabled = false;
+                }
+            });
+
+            verifyBtn.addEventListener('click', async () => {
+                const phone = phoneEl.value.replace(/\\D/g, '').slice(-10);
+                const otp = otpEl.value.trim();
+                if (!/^\\d{6}$/.test(otp)) {
+                    setStatus('Please enter a valid 6-digit OTP.', false);
+                    otpEl.focus();
+                    return;
+                }
+                verifyBtn.disabled = true;
+                try {
+                    const res = await fetch('/api/verify-otp', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ phone, otp })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        otpVerified = true;
+                        setStatus('WhatsApp number verified!', true);
+                    } else {
+                        setStatus(data.message || 'Invalid OTP.', false);
+                    }
+                } catch {
+                    setStatus('Network error verifying OTP.', false);
+                } finally {
+                    verifyBtn.disabled = false;
+                }
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const fd = new FormData(form);
+                const payload = Object.fromEntries(fd.entries());
+                const name = String(payload.name || '').trim();
+                
+                if (!/^\\d{10}$/.test(phone)) {
+                    setStatus('Please enter a valid 10-digit WhatsApp number.', false);
+                    return;
+                }
+                if (!otpVerified) {
+                    setStatus('Please verify your WhatsApp number with OTP before submitting.', false);
+                    return;
+                }
+
+                payload.otpVerified = otpVerified;
+                try {
+                    const res = await fetch('/api/admission-inquiry', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        setStatus('Thank you! Your enquiry has been submitted. Redirecting to brochure...', true);
+                        form.reset();
+                        otpRow.classList.add('hidden');
+                        otpVerified = false;
+                        setTimeout(() => { window.location.href = '/brochure'; }, 800);
+                    } else {
+                        setStatus('Submission failed. Please try again.', false);
+                    }
+                } catch {
+                    setStatus('Network error submitting form.', false);
+                }
+            });
+        })();
+    </script>
+`;
+
 // Innovation Hub Page
 export const InnovationPage = () => {
     return `
     ${PageHeader(
         'SNS Innovation Hub',
         'Implementing Design Thinking in Healthcare | India\'s First Institute for Nursing Innovation',
-        '/static/images/innovation_hero.png',
+        '/assets/images/image copy 13.png',
         'Innovation Hub'
     )}
 
@@ -386,7 +549,7 @@ export const AboutPage = () => {
     ${PageHeader(
         'About SNS College of Nursing',
         'Imparting Professional Ethics and Skill-Based Clinical Excellence',
-        '/static/images/home_hero.png',
+        '/assets/images/hero-nursing.jpg',
         'About Us'
     )}
 
@@ -397,7 +560,7 @@ export const AboutPage = () => {
                 <div class="relative">
                     <div class="absolute -top-4 -left-4 w-24 h-24 bg-orange-100 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
                     <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
-                    <img src="/static/images/clinical_hero.png" alt="Students Learning" class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                    <img src="/assets/images/nursing-hero-group.jpg" alt="Students Learning" class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px]">
                     <div class="absolute bottom-8 right-8 bg-white/90 backdrop-blur p-6 rounded-xl shadow-lg max-w-xs">
                         <p class="text-orange-600 font-bold text-lg mb-1">Our Philosophy</p>
                         <p class="text-gray-800 text-sm font-medium">Imparting Professional Ethics and Skill-Based Clinical Excellence</p>
@@ -458,7 +621,7 @@ export const AboutPage = () => {
                         <!-- Pillar 1 -->
                         <div class="bg-white rounded-2xl overflow-hidden shadow-lg group hover:shadow-xl transition duration-300">
                             <div class="h-48 overflow-hidden">
-                                <img src="/static/images/Learning.png" alt="Learning" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                                <img src="/assets/images/facilities_hero.png" alt="Learning" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
                             </div>
                             <div class="p-8">
                                 <h3 class="text-xl font-bold mb-3 text-gray-900">1. Learning & Teaching</h3>
@@ -471,7 +634,7 @@ export const AboutPage = () => {
                         <!-- Pillar 2 -->
                         <div class="bg-white rounded-2xl overflow-hidden shadow-lg group hover:shadow-xl transition duration-300">
                             <div class="h-48 overflow-hidden">
-                                <img src="/static/images/Skill.png" alt="Skill Development" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                                <img src="/assets/images/facilities_hero.png" alt="Skill Development" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
                             </div>
                             <div class="p-8">
                                 <h3 class="text-xl font-bold mb-3 text-gray-900">2. Skill & Career Development</h3>
@@ -484,7 +647,7 @@ export const AboutPage = () => {
                         <!-- Pillar 3 -->
                         <div class="bg-white rounded-2xl overflow-hidden shadow-lg group hover:shadow-xl transition duration-300">
                             <div class="h-48 overflow-hidden">
-                                <img src="/static/images/Creativity.png" alt="Creativity" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                                <img src="/assets/images/facilities_hero.png" alt="Creativity" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
                             </div>
                             <div class="p-8">
                                 <h3 class="text-xl font-bold mb-3 text-gray-900">3. Centre for Creativity</h3>
@@ -497,7 +660,7 @@ export const AboutPage = () => {
                         <!-- Pillar 4 -->
                         <div class="bg-white rounded-2xl overflow-hidden shadow-lg group hover:shadow-xl transition duration-300">
                             <div class="h-48 overflow-hidden">
-                                <img src="/static/images/IIPC.png" alt="Industry Partnership" class="w-full h-full object-cover transform group-hover:scale-100 transition duration-700">
+                                <img src="/assets/images/events_hero.png" alt="Industry Partnership" class="w-full h-full object-cover transform group-hover:scale-100 transition duration-700">
                             </div>
                             <div class="p-8">
                                 <h3 class="text-xl font-bold mb-3 text-gray-900">4. Industry Partnership</h3>
@@ -510,7 +673,7 @@ export const AboutPage = () => {
                         <!-- Pillar 5 -->
                         <div class="bg-white rounded-2xl overflow-hidden shadow-lg group hover:shadow-xl transition duration-300">
                             <div class="h-48 overflow-hidden">
-                                <img src="/static/images/SRI.png" alt="Social Responsibility" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                                <img src="/assets/images/SRI.png" alt="Social Responsibility" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
                             </div>
                             <div class="p-8">
                                 <h3 class="text-xl font-bold mb-3 text-gray-900">5. Social Responsibility</h3>
@@ -525,7 +688,7 @@ export const AboutPage = () => {
 
                                 <!-- Background Image -->
                                 <img 
-                                    src="/static/images/3P.jpg"
+                                    src="/assets/images/SRI.png"
                                     alt="3P Culture"
                                     class="absolute inset-0 w-full h-full object-cover"
                                 />
@@ -569,7 +732,7 @@ export const AboutPage = () => {
                 <!-- Founder Chairman -->
                 <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-lg transition duration-300">
                     <div class="flex items-center mb-6">
-                        <img src="/static/images/chairman.png" alt="Dr. S.N. Subbramanian" class="w-20 h-20 rounded-full object-cover mr-4 border-2 border-white shadow-sm">
+                        <img src="/assets/images/chairman.png" alt="Dr. S.N. Subbramanian" class="w-20 h-20 rounded-full object-cover mr-4 border-2 border-white shadow-sm">
                         <div>
                             <h3 class="text-xl font-bold text-gray-900"><span class="text-[70%]">Deiva Thiru</span><br/><span class="text-[90%] font-[900]">Dr. S.N. Subbramanian</span></h3>
                             <p class="text-orange-600 text-sm font-semibold mt-1">Founder Chairman</p>
@@ -585,7 +748,7 @@ export const AboutPage = () => {
                 <!-- Correspondent -->
                 <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-lg transition duration-300">
                     <div class="flex items-center mb-6">
-                        <img src="/static/images/correspondent.png" alt="Dr. S. Rajalakshmi" class="w-20 h-20 rounded-full object-cover mr-4 border-2 border-white shadow-sm">
+                        <img src="/assets/images/correspondent.png" alt="Dr. S. Rajalakshmi" class="w-20 h-20 rounded-full object-cover mr-4 border-2 border-white shadow-sm">
                         <div>
                             <h3 class="text-xl font-bold text-gray-900">Dr. S. Rajalakshmi</h3>
                             <p class="text-orange-600 text-sm font-semibold mt-1">Chairman / Correspondent</p>
@@ -601,7 +764,7 @@ export const AboutPage = () => {
                 <!-- Technical Director -->
                 <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-lg transition duration-300">
                     <div class="flex items-center mb-6">
-                        <img src="/static/images/td.png" alt="Nalin SNS" class="w-20 h-20 rounded-full object-cover mr-4 border-2 border-white shadow-sm">
+                        <img src="/assets/images/td.png" alt="Nalin SNS" class="w-20 h-20 rounded-full object-cover mr-4 border-2 border-white shadow-sm">
                         <div>
                             <h3 class="text-xl font-bold text-gray-900">Nalin SNS</h3>
                             <p class="text-orange-600 text-sm font-semibold mt-1">Technical Director</p>
@@ -625,7 +788,7 @@ export const ContactPage = () => {
     ${PageHeader(
         'Contact Us',
         'We\'d love to hear from you. Visit us or get in touch today!',
-        '/static/images/clinical_hero.png',
+        '/assets/images/nursing-hero-group.jpg',
         'Contact Us'
     )}
 
@@ -666,211 +829,7 @@ export const ContactPage = () => {
                     </div>
                 </div>
                 <div class="bg-gray-50 rounded-2xl p-8">
-                    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center">Admission and Enquiry Form</h3>
-                    
-                    <!-- Bitrix24 Form with Custom Styling -->
-                    <style>
-                        /* Bitrix Form Custom Styles */
-                        .b24-form-wrapper {
-                            background: transparent !important;
-                            border: none !important;
-                            padding: 0 !important;
-                            box-shadow: none !important;
-                        }
-                        
-                        .b24-form-header {
-                            display: none !important;
-                        }
-                        
-                        .b24-form-field {
-                            margin-bottom: 24px !important;
-                        }
-                        
-                        /* Remove Bitrix auto separators */
-                        .b24-form-separator,
-                        .b24-form-field-separator,
-                        .b24-form-field::before,
-                        .b24-form-field::after {
-                            display: none !important;
-                            content: none !important;
-                            height: 0 !important;
-                            border: none !important;
-                        }
-                        
-                        /* Hide labels visually but keep for Bitrix logic */
-                        .b24-form-control-label {
-                            position: absolute !important;
-                            opacity: 0 !important;
-                            pointer-events: none !important;
-                        }
-                        
-                        /* Input styling */
-                        .b24-form-control {
-                            width: 100% !important;
-                            background: #ffffff !important;
-                            border: 1px solid #dfe3e8 !important;
-                            border-radius: 14px !important;
-                            padding: 16px 18px !important;
-                            font-size: 15px !important;
-                            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-                            color: #111 !important;
-                            box-shadow: none !important;
-                        }
-                        
-                        .b24-form-control::placeholder {
-                            color: #9aa0a6 !important;
-                            font-weight: 400;
-                        }
-                        
-                        .b24-form-control:focus {
-                            border-color: #111 !important;
-                            outline: none !important;
-                        }
-                        
-                        /* Dropdown styling */
-                        .b24-form-dropdown {
-                            border-radius: 14px !important;
-                            border: 1px solid #fcfcfc !important;
-                            box-shadow: 0 12px 28px rgba(0,0,0,0.12) !important;
-                        }
-                        
-                        .b24-form-dropdown-item {
-                            padding: 14px 18px !important;
-                            font-size: 15px !important;
-                            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-                        }
-                        
-                        .b24-form-dropdown-item:hover {
-                            background: #f5f6f8 !important;
-                        }
-                        
-                        /* Submit button */
-                        .b24-form-btn {
-                            width: 100% !important;
-                            margin-top: 28px !important;
-                            padding: 18px !important;
-                            border-radius: 16px !important;
-                            background: #E5097F !important;
-                            color: #ffffff !important;
-                            font-size: 18px !important;
-                            font-weight: 600 !important;
-                            border: none !important;
-                            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-                            cursor: pointer !important;
-                            transition: all 0.3s ease !important;
-                        }
-                        
-                        .b24-form-btn:hover {
-                            background: #b00761 !important;
-                            transform: translateY(-1px);
-                        }
-                        
-                        /* Footer text */
-                        .b24-form-sign {
-                            margin-top: 20px !important;
-                            font-size: 13px !important;
-                            color: #9aa0a6 !important;
-                        }
-                    </style>
-                    
-                    <script data-b24-form="inline/18/m4ecvi" data-skip-moving="true">
-                    (function(w,d,u){
-                        var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);
-                        var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);
-                    })(window,document,'https://cdn.bitrix24.com/b11752903/crm/form/loader_18.js');
-                    </script>
-                    
-                    <style>
-                    .b24-form-control-label { display: none !important; }
-                    .b24-form-field { margin-bottom: 20px !important; }
-                    </style>
-                    <script>
-                    /* Dynamic Form Modifications */
-                    setTimeout(function () {
-                        const snsColleges = [
-                            "SNS College of Technology",
-                            "SNS College of Nursing",
-                            "SNS College of Allied Health and Sciences",
-                            "SNS College of Physiotherapy",
-                            "Dr. SNS Rajalakshmi College of Arts and Science",
-                            "Dr. SNS College of Education"
-                        ];
-
-                        function modifyFields() {
-                            // Global Focus Protection: Skip if user is typing anywhere in the form
-                            if (document.activeElement && (
-                                document.activeElement.tagName === 'INPUT' || 
-                                document.activeElement.tagName === 'SELECT' || 
-                                document.activeElement.tagName === 'TEXTAREA' ||
-                                document.activeElement.closest('.b24-form-field')
-                            )) {
-                                return;
-                            }
-
-                            document.querySelectorAll('.b24-form-field').forEach(function (field) {
-                                const label = field.querySelector('.b24-form-control-label');
-                                let input = field.querySelector('.b24-form-control');
-                                if (!label && !input) return;
-
-                                const text = label ? label.textContent.toLowerCase() : "";
-
-                                // 1. Remove "Admission To Grade"
-                                if (text.includes("grade")) {
-                                    field.style.display = 'none';
-                                }
-
-                                // 2. Handle "Choose College"
-                                if (text.includes("cbse school") || (input && input.placeholder && input.placeholder.toLowerCase().includes("cbse school"))) {
-                                    if (label && label.textContent !== "Choose College *") label.textContent = "Choose College *";
-                                    if (input) {
-                                        if (input.placeholder !== "Choose College *") input.placeholder = "Choose College *";
-                                        
-                                        // Convert text input to select if needed
-                                        if (input.tagName === 'INPUT' && !input.dataset.converted) {
-                                            const select = document.createElement('select');
-                                            for (let attr of input.attributes) {
-                                                if (attr.name !== 'type' && attr.name !== 'value') select.setAttribute(attr.name, attr.value);
-                                            }
-                                            select.className = input.className;
-                                            select.dataset.converted = "true";
-                                            input.parentNode.replaceChild(select, input);
-                                            input = select;
-                                        }
-
-                                        if (input.tagName === 'SELECT' && !input.dataset.replaced) {
-                                            input.innerHTML = '<option value="">Choose College *</option>' + 
-                                                snsColleges.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join('');
-                                            input.dataset.replaced = "true";
-                                            input.value = "";
-                                            input.dispatchEvent(new Event('change', { bubbles: true }));
-                                        }
-                                    }
-                                }
-
-                                // 3. Passive purge of "SNSACD" - only once
-                                if (input && input.value && input.value.includes("SNSACD") && !input.dataset.purged) {
-                                    input.value = "";
-                                    input.dataset.purged = "true";
-                                    input.dispatchEvent(new Event('change', { bubbles: true }));
-                                }
-
-                                // Sync placeholders
-                                if (label && input && (!input.placeholder || !input.placeholder.includes("*"))) {
-                                    let labelText = label.textContent.replace(/\s*\*$/, '').trim();
-                                    if (labelText) {
-                                        const newPlaceholder = label.textContent.includes('*') ? labelText + ' *' : labelText;
-                                        if (input.placeholder !== newPlaceholder) input.placeholder = newPlaceholder;
-                                    }
-                                }
-                            });
-                        }
-
-                        modifyFields();
-                        const interval = setInterval(modifyFields, 800);
-                        setTimeout(() => clearInterval(interval), 10000);
-                    }, 500);
-                    </script>
-                </div>
+                    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center">Admission and Enquiry Form</h3>${AdmissionEnquiryForm("contact")}</div>
             </div>
         </div>
     </section>
@@ -883,7 +842,7 @@ export const AdmissionsPage = () => {
     ${PageHeader(
         'Admissions 2026-27',
         'Imparting Clinical Excellence through Nursing Education',
-        '/static/images/lab_hero.png',
+        '/assets/images/nursing-lab-1.jpg',
         'Admissions'
     )}
 
@@ -934,181 +893,7 @@ export const AdmissionsPage = () => {
     <section class="py-16 bg-gray-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-2xl p-8 shadow-lg">
-                <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center">Admission and Enquiry Form</h3>
-                
-                <!-- Bitrix24 Form with Custom Styling -->
-                <style>
-                    /* Bitrix Form Custom Styles */
-                    .b24-form-wrapper {
-                        background: transparent !important;
-                        border: none !important;
-                        padding: 0 !important;
-                        box-shadow: none !important;
-                    }
-                    
-                    .b24-form-header {
-                        display: none !important;
-                    }
-                    
-                    .b24-form-field {
-                        margin-bottom: 24px !important;
-                    }
-                    
-                    /* Remove Bitrix auto separators */
-                    .b24-form-separator,
-                    .b24-form-field-separator,
-                    .b24-form-field::before,
-                    .b24-form-field::after {
-                        display: none !important;
-                        content: none !important;
-                        height: 0 !important;
-                        border: none !important;
-                    }
-                    
-                    /* Hide labels visually but keep for Bitrix logic */
-                    .b24-form-control-label {
-                        position: absolute !important;
-                        opacity: 0 !important;
-                        pointer-events: none !important;
-                    }
-                    
-                    /* Input styling */
-                    .b24-form-control {
-                        width: 100% !important;
-                        background: #ffffff !important;
-                        border: 1px solid #dfe3e8 !important;
-                        border-radius: 14px !important;
-                        padding: 16px 18px !important;
-                        font-size: 15px !important;
-                        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-                        color: #111 !important;
-                        box-shadow: none !important;
-                    }
-                    
-                    .b24-form-control::placeholder {
-                        color: #9aa0a6 !important;
-                        font-weight: 400;
-                    }
-                    
-                    .b24-form-control:focus {
-                        border-color: #111 !important;
-                        outline: none !important;
-                    }
-                    
-                    /* Dropdown styling */
-                    .b24-form-dropdown {
-                        border-radius: 14px !important;
-                        border: 1px solid #fcfcfc !important;
-                        box-shadow: 0 12px 28px rgba(0,0,0,0.12) !important;
-                    }
-                    
-                    .b24-form-dropdown-item {
-                        padding: 14px 18px !important;
-                        font-size: 15px !important;
-                        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-                    }
-                    
-                    .b24-form-dropdown-item:hover {
-                        background: #f5f6f8 !important;
-                    }
-                    
-                    /* Submit button */
-                    .b24-form-btn {
-                        width: 100% !important;
-                        margin-top: 28px !important;
-                        padding: 18px !important;
-                        border-radius: 16px !important;
-                        background: #E5097F !important;
-                        color: #ffffff !important;
-                        font-size: 18px !important;
-                        font-weight: 600 !important;
-                        border: none !important;
-                        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-                        cursor: pointer !important;
-                        transition: all 0.3s ease !important;
-                    }
-                    
-                    .b24-form-btn:hover {
-                        background: #b00761 !important;
-                        transform: translateY(-1px);
-                    }
-                    
-                    /* Footer text */
-                    .b24-form-sign {
-                        margin-top: 20px !important;
-                        font-size: 13px !important;
-                        color: #9aa0a6 !important;
-                    }
-                </style>
-                
-                <script data-b24-form="inline/18/m4ecvi" data-skip-moving="true">
-                (function(w,d,u){
-                    var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);
-                    var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);
-                })(window,document,'https://cdn.bitrix24.com/b11752903/crm/form/loader_18.js');
-                </script>
-                
-                <script>
-                /* Placeholder + Asterisk Fix */
-                setTimeout(function () {
-                    const snsColleges = [
-                        "SNS College of Technology",
-                        "SNS College of Engineering",
-                        "SNS Academy",
-                        "Dr. SNS Rajalakshmi College of Arts and Science",
-                        "SNS College of Allied Health Sciences",
-                        "SNS College of Pharmacy",
-                        "SNS College of Nursing",
-                        "SNS College of Physiotherapy",
-                        "SNS College of Education"
-                    ];
-
-                    function modifyFields() {
-                        document.querySelectorAll('.b24-form-field').forEach(function (field) {
-                            const label = field.querySelector('.b24-form-control-label');
-                            const input = field.querySelector('.b24-form-control');
-                            const text = label ? label.textContent.toLowerCase() : "";
-
-                            // 1. Remove "Admission To Grade"
-                            if (text.includes("grade")) {
-                                field.style.display = 'none';
-                            }
-
-                            // 2. Replace "CBSE SCHOOL" with "Choose College"
-                            if (text.includes("cbse school") || (input && input.placeholder && input.placeholder.toLowerCase().includes("cbse school"))) {
-                                if (label) label.textContent = "Choose College *";
-                                if (input) {
-                                    input.placeholder = "Choose College *";
-                                    
-                                    if (input.tagName === 'SELECT') {
-                                        if (input.options.length <= 1 || !input.options[1].text.includes("SNS")) {
-                                            input.innerHTML = '<option value="">Choose College *</option>' + 
-                                                snsColleges.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join('');
-                                        }
-                                    }
-                                }
-                            }
-                        });
-                    }
-
-                    // Run multiple times to ensure we catch the form load
-                    modifyFields();
-                    const interval = setInterval(modifyFields, 1000);
-                    setTimeout(() => clearInterval(interval), 10000);
-
-                    document.querySelectorAll('.b24-form-field').forEach(function (field) {
-                        const label = field.querySelector('.b24-form-control-label');
-                        const input = field.querySelector('.b24-form-control');
-                        
-                        if (label && input) {
-                            let labelText = label.textContent.replace(/\s*\*$/, '').trim();
-                            let required = label.textContent.includes('*');
-                            input.placeholder = required ? labelText + ' *' : labelText;
-                        }
-                    });
-                }, 500);
-                </script>
-            </div>
+                <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center">Admission and Enquiry Form</h3>${AdmissionEnquiryForm("contact")}</div>
         </div>
     </section>
   `;

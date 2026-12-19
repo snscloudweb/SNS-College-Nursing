@@ -6,7 +6,7 @@ export const TransportPage = () => {
     ${PageHeader(
         'Our Transport Services',
         'Safe, comfortable, and punctual transportation for our students',
-        '/static/images/transport_hero.png',
+        '/assets/images/image copy 16.png',
         'Transport'
     )}
 
@@ -14,8 +14,8 @@ export const TransportPage = () => {
     <section class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 text-gray-900">Why Trust Our Transport</h2>
-                <p class="text-xl text-gray-600">Fleet of 20 buses covering major areas of Coimbatore</p>
+                <h2 class="text-4xl font-bold mb-4 text-gray-900">Why Parents Trust Our Transport?</h2>
+                <p class="text-xl text-gray-600">Fleet of 25 buses covering major areas of Coimbatore</p>
             </div>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -24,8 +24,8 @@ export const TransportPage = () => {
                     <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
                         <i class="fas fa-bus text-3xl text-orange-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-gray-900">20 Buses</h3>
-                    <p class="text-gray-600 text-sm">Full fleet of air-conditioned buses</p>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">25 Buses</h3>
+                    <p class="text-gray-600 text-sm">Safe and secure transportation across multiple routes.</p>
                 </div>
                 
                 <!-- Card 2 -->

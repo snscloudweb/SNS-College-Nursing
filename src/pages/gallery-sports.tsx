@@ -6,7 +6,7 @@ export const GalleryPage = () => {
     ${PageHeader(
         'Campus Gallery',
         'Explore our clinical labs, campus infrastructure, and student activities',
-        '/static/images/facilities_hero.png',
+        '/assets/images/facilities_hero.png',
         'Gallery'
     )}
 
@@ -15,87 +15,232 @@ export const GalleryPage = () => {
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">Life @ SNS College of Nursing</h2>
             <p class="text-center text-xl text-gray-600 mb-12">Nurturing compassionate healthcare professionals in a vibrant environment</p>
-            
+
             <div class="grid md:grid-cols-3 gap-8">
+                <!-- Clinical Training 1 -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-xl card-hover">
                     <div class="h-64 relative overflow-hidden">
-                        <img src="/static/images/clinical_hero.png" alt="Clinical Training" class="w-full h-full object-cover">
+                        <img src="/assets/images/gallery-clinical-1.jpg" alt="Hands-on Clinical Training" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4 text-white">
-                            <i class="fas fa-user-nurse text-3xl mb-2"></i>
-                        </div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Clinical Excellence</h3>
-                        <p class="text-gray-600">Students during their hands-on clinical rotation at super-specialty hospitals.</p>
+                        <h3 class="text-2xl font-bold mb-2">Simulated Practice</h3>
+                        <p class="text-gray-600">Students participating in advanced life support simulation training.</p>
                     </div>
                 </div>
-                
+
+                <!-- Clinical Training 2 -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-xl card-hover">
                     <div class="h-64 relative overflow-hidden">
-                        <img src="/static/images/innovation_hero.png" alt="Innovation Hub" class="w-full h-full object-cover">
+                        <img src="/assets/images/image copy 15.png" alt="Clinical Skills" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4 text-white">
-                            <i class="fas fa-lightbulb text-3xl mb-2"></i>
-                        </div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Healthcare Innovation</h3>
-                        <p class="text-gray-600">Developing patient-centric solutions at the first Design Thinking Nursing College.</p>
+                        <h3 class="text-2xl font-bold mb-2">Skill Enhancement</h3>
+                        <p class="text-gray-600">Mastering essential clinical maneuvers through expert-led demonstrations.</p>
                     </div>
                 </div>
-                
+
+                <!-- Clinical Training 3 -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-xl card-hover">
                     <div class="h-64 relative overflow-hidden">
-                        <img src="/static/images/home_hero.png" alt="Happy Environment" class="w-full h-full object-cover">
+                        <img src="/assets/images/gallery-clinical-3.jpg" alt="Lab Work" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4 text-white">
-                            <i class="fas fa-smile-beam text-3xl mb-2"></i>
-                        </div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Student Well-being</h3>
-                        <p class="text-gray-600">Holistic development and active student life at the SNS SPINE Center.</p>
+                        <h3 class="text-2xl font-bold mb-2">Microscopic Study</h3>
+                        <p class="text-gray-600">In-depth laboratory analysis and exploration of biological samples.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Campus Infrastructure -->
+    <!-- College Campus -->
     <section class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl font-bold text-center mb-12">Our Campus</h2>
-            <div class="grid md:grid-cols-4 gap-6">
-                <div class="bg-gray-50 rounded-xl p-6 shadow-md text-center">
-                    <i class="fas fa-hospital text-4xl text-blue-600 mb-3"></i>
-                    <h4 class="font-bold">Nursing Foundations Lab</h4>
+            <h2 class="text-4xl font-bold text-center mb-4">College Campus</h2>
+            <p class="text-center text-xl text-gray-600 mb-12">Advanced campus facilities with specialized clinical labs and research centers</p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 shadow-lg">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-building text-4xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">A Block</h3>
+                    <p class="text-gray-700 text-center">Academic block with smart classrooms</p>
                 </div>
-                <div class="bg-gray-50 rounded-xl p-6 shadow-md text-center">
-                    <i class="fas fa-dna text-4xl text-blue-600 mb-3"></i>
-                    <h4 class="font-bold">Anatomy Lab</h4>
+
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 shadow-lg">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-school text-4xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">B Block</h3>
+                    <p class="text-gray-700 text-center">Education wing with advanced facilities</p>
                 </div>
-                <div class="bg-gray-50 rounded-xl p-6 shadow-md text-center">
-                    <i class="fas fa-microscope text-4xl text-blue-600 mb-3"></i>
-                    <h4 class="font-bold">Microbiology Lab</h4>
-                </div>
-                <div class="bg-gray-50 rounded-xl p-6 shadow-md text-center">
-                    <i class="fas fa-utensils text-4xl text-blue-600 mb-3"></i>
-                    <h4 class="font-bold">Nutrition Lab</h4>
+
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 shadow-lg">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-landmark text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">C Block</h3>
+                    <p class="text-gray-700 text-center">Administrative block</p>
                 </div>
             </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-md text-center">
+                    <i class="fas fa-hospital-user text-4xl text-indigo-600 mb-3"></i>
+                    <h4 class="font-bold">Clinical Reception</h4>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md text-center">
+                    <i class="fas fa-microscope text-4xl text-blue-600 mb-3"></i>
+                    <h4 class="font-bold">Advanced Bio-Labs</h4>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md text-center">
+                    <i class="fas fa-stethoscope text-4xl text-pink-600 mb-3"></i>
+                    <h4 class="font-bold">Diagnostic Wing</h4>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-md text-center">
+                    <i class="fas fa-search-plus text-4xl text-purple-600 mb-3"></i>
+                    <h4 class="font-bold">Research Center</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- State-of-the-Art Nursing Laboratories -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">State-of-the-Art Nursing Laboratories</h2>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <!-- Nursing Foundation Lab -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-56 overflow-hidden bg-gray-200 relative">
+                        <img src="/assets/images/nursing-lab-1.jpg" alt="Nursing Foundation Lab" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2">Nursing Foundation Lab</h3>
+                        <p class="text-gray-600 text-sm">Equipped with mannequins and simulation tools for basic nursing procedures and patient care training</p>
+                    </div>
+                </div>
+
+                <!-- Nutrition Lab -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-56 overflow-hidden bg-gray-200 relative">
+                        <img src="/assets/images/nursing-lab-1.jpg" alt="Nutrition Lab" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2">Nutrition Lab</h3>
+                        <p class="text-gray-600 text-sm">Facilities to learn dietary planning, therapeutic nutrition, and food preparation for patient care</p>
+                    </div>
+                </div>
+
+                <!-- Anatomy Lab -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-56 overflow-hidden bg-gray-200 relative">
+                        <img src="/assets/images/nursing-hero-group.jpg" alt="Anatomy Lab" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2">Anatomy Lab</h3>
+                        <p class="text-gray-600 text-sm">Advanced models and specimens to understand human body structure and physiological functions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row -->
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <!-- Microbiology Lab -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-56 overflow-hidden bg-gray-200 relative">
+                        <img src="/assets/images/facilities_hero.png" alt="Microbiology Lab" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2">Microbiology Lab</h3>
+                        <p class="text-gray-600 text-sm">Training setup for public health practices, and community-based healthcare services</p>
+                    </div>
+                </div>
+
+                <!-- OBG and Pediatrics Lab -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-56 overflow-hidden bg-gray-200 relative">
+                        <img src="/assets/images/nursing-lab-1.jpg" alt="OBG and Pediatrics Lab" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2">OBG and Pediatrics Lab</h3>
+                        <p class="text-gray-600 text-sm">Simulation-based learning for maternal and child healthcare, including delivery and neonatal care</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Facilities -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">Premium Facilities</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6">
+                    <i class="fas fa-briefcase text-4xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Board Room</h3>
+                    <p class="text-gray-600 text-sm">Professional meeting space for important discussions</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-6">
+                    <i class="fas fa-utensils text-4xl text-rose-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">VIP Dining</h3>
+                    <p class="text-gray-600 text-sm">Premium dining facility for guests and special events</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-6">
+                    <i class="fas fa-bus text-4xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Transport</h3>
+                    <p class="text-gray-600 text-sm">Safe and comfortable school bus service</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-red-50 to-rose-50 rounded-xl p-6">
+                    <i class="fas fa-video text-4xl text-red-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">CCTV Security</h3>
+                    <p class="text-gray-600 text-sm">24/7 monitoring for student safety</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl p-6">
+                    <i class="fas fa-solar-panel text-4xl text-yellow-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Solar Powered</h3>
+                    <p class="text-gray-600 text-sm">Eco-friendly campus with solar energy</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6">
+                    <i class="fas fa-wifi text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Wi-Fi Enabled</h3>
+                    <p class="text-gray-600 text-sm">Complete campus connectivity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-4">Experience Our Campus</h2>
+            <p class="text-xl mb-8">Schedule a visit to see our world-class infrastructure in person!</p>
+            <a href="/contact" class="bg-white text-purple-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold text-lg transition inline-block">
+                <i class="fas fa-calendar-check mr-2"></i>
+                Book Campus Tour
+            </a>
         </div>
     </section>
   `;
 };
-
 // Sports & Clubs Page
 export const SportsClubsPage = () => {
     return `
     ${PageHeader(
         'Sports & Clubs',
         'Building champions in sports, arts, and life skills',
-        '/static/images/sports_hero.png',
+        '/assets/images/events_hero.png',
         'Beyond Programs'
     )}
 
@@ -313,7 +458,7 @@ export const BrochurePage = () => {
     ${PageHeader(
         'Digital Brochure',
         'Download our complete prospectus to learn more about the B.Sc. Nursing program',
-        '/static/images/innovation_hero.png',
+        '/assets/images/facilities_hero.png',
         'Admissions'
     )}
 

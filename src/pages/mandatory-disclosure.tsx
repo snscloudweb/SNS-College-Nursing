@@ -5,7 +5,7 @@ export const MandatoryDisclosurePage = () => {
     ${PageHeader(
         'Mandatory Disclosure',
         'Transparency and compliance with INC, TNNMC, and University guidelines',
-        '/static/images/home_hero.png',
+        '/assets/images/hero-nursing.jpg',
         'Information & Compliance'
     )}
 

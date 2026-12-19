@@ -6,7 +6,7 @@ export const BScNursingPage = () => {
     ${PageHeader(
         'Bachelor of Science (B.Sc.) Nursing',
         'A comprehensive four-year degree program transforming students into highly qualified nursing professionals',
-        '/static/images/lab_hero.png',
+        '/assets/images/nursing-lab-1.jpg',
         'B.Sc. Nursing Program'
     )}
 
@@ -27,7 +27,7 @@ export const BScNursingPage = () => {
                 <div class="relative">
                      <div class="absolute -top-4 -right-4 w-32 h-32 bg-orange-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70"></div>
                      <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-blue-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70"></div>
-                    <img src="/static/images/lab_hero.png" alt="Nursing Students" class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                    <img src="/assets/images/nursing-lab-1.jpg" alt="Nursing Students" class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px]">
                 </div>
             </div>
         </div>
@@ -40,7 +40,7 @@ export const BScNursingPage = () => {
                 <div class="order-2 md:order-1 relative">
                     <div class="absolute -top-4 -right-4 w-24 h-24 bg-orange-100 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
                      <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
-                    <img src="/static/images/clinical_hero.png" alt="Nursing Students in Clinical Training" class="relative rounded-2xl shadow-2xl w-full object-cover h-[400px]">
+                    <img src="/assets/images/nursing-hero-group.jpg" alt="Nursing Students in Clinical Training" class="relative rounded-2xl shadow-2xl w-full object-cover h-[400px]">
                 </div>
                 <div class="order-1 md:order-2">
                     <span class="text-orange-600 font-bold tracking-wider uppercase text-sm mb-2 block">Pedagogy</span>

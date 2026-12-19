@@ -6,7 +6,7 @@ export const SuccessStoriesPage = () => {
     ${PageHeader(
         'Success Stories',
         'Celebrating the achievements and inspiring journeys of our nursing professionals making a difference globally',
-        '/static/images/success_hero.png',
+        '/assets/images/events_hero.png',
         'Alumni & Achievements'
     )}
 
@@ -16,7 +16,7 @@ export const SuccessStoriesPage = () => {
             <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl overflow-hidden shadow-2xl">
                 <div class="grid lg:grid-cols-2 gap-0">
                     <div class="h-96 lg:h-auto overflow-hidden">
-                        <img src="/static/images/home_hero.png" alt="University Rank Holder" class="w-full h-full object-cover">
+                        <img src="/assets/images/hero-nursing.jpg" alt="University Rank Holder" class="w-full h-full object-cover">
                     </div>
                     <div class="p-12 flex flex-col justify-center">
                         <div class="inline-flex items-center bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold mb-6 w-fit">

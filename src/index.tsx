@@ -1,5 +1,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
+import fs from 'node:fs'
+import path from 'node:path'
 import { Layout } from './components/layout'
 import { PageHeader } from './components/page-header'
 import { HomePage } from './pages/home'
@@ -20,6 +22,98 @@ app.get('/api/test', (c) => c.json({ status: 'ok', runtime: 'edge' }))
 
 // Enable CORS for API routes
 app.use('/api/*', cors())
+
+const otpStore = new Map<string, { otp: string; expiresAt: number }>()
+
+function loadDotEnv(): Record<string, string> {
+  const result: Record<string, string> = {}
+  try {
+    const envPath = path.join(process.cwd(), '.env')
+    if (!fs.existsSync(envPath)) return result
+    const lines = fs.readFileSync(envPath, 'utf-8').split(/\r?\n/)
+    for (const raw of lines) {
+      const line = raw.trim()
+      if (!line || line.startsWith('#') || !line.includes('=')) continue
+      const idx = line.indexOf('=')
+      const key = line.slice(0, idx).trim()
+      const val = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '')
+      result[key] = val
+    }
+  } catch {}
+  return result
+}
+
+function getPhoneDigits(value: unknown): string {
+  const digits = String(value || '').replace(/\D/g, '')
+  return digits.length >= 10 ? digits.slice(-10) : ''
+}
+
+app.post('/api/send-otp', async (c) => {
+  try {
+    const body = await c.req.json().catch(() => ({}))
+    const phone = getPhoneDigits(body?.phone)
+    if (!phone) {
+      return c.json({ success: false, message: 'Please enter a valid 10-digit WhatsApp number.' }, 400)
+    }
+
+    const otp = String(Math.floor(100000 + Math.random() * 900000))
+    otpStore.set(phone, { otp, expiresAt: Date.now() + 5 * 60 * 1000 })
+
+    const dotEnv = loadDotEnv()
+    const apiKey = process.env.PAYPERWA_API_KEY || dotEnv.PAYPERWA_API_KEY || ''
+    if (!apiKey) {
+      return c.json({ success: true, development: true, otp, message: 'OTP generated (dev mode).' })
+    }
+
+    const baseUrl = (process.env.PAYPERWA_BASE_URL || dotEnv.PAYPERWA_BASE_URL || 'https://payperwa.com/api/v1').replace(/\/$/, '')
+    const res = await fetch(`${baseUrl}/messages/send`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0',
+      },
+      body: JSON.stringify({
+        to: `91${phone}`,
+        template_name: process.env.PAYPERWA_OTP_TEMPLATE || dotEnv.PAYPERWA_OTP_TEMPLATE || 'snsgroups_adm_otp',
+        variables: [otp],
+      }),
+    })
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '')
+      return c.json({ success: false, message: 'Failed to send OTP via WhatsApp.', detail: errText })
+    }
+
+    return c.json({ success: true, message: 'OTP sent to your WhatsApp number.' })
+  } catch (err) {
+    return c.json({ success: false, message: 'Error sending OTP.' }, 500)
+  }
+})
+
+app.post('/api/verify-otp', async (c) => {
+  try {
+    const body = await c.req.json().catch(() => ({}))
+    const phone = getPhoneDigits(body?.phone)
+    const otp = String(body?.otp || '').trim()
+    const record = otpStore.get(phone)
+
+    if (!phone || !otp) {
+      return c.json({ success: false, message: 'Phone and OTP are required.' }, 400)
+    }
+    if (!record || Date.now() > record.expiresAt) {
+      return c.json({ success: false, message: 'OTP expired. Please request a new one.' }, 400)
+    }
+    if (record.otp !== otp) {
+      return c.json({ success: false, message: 'Invalid OTP. Please try again.' }, 400)
+    }
+
+    otpStore.delete(phone)
+    return c.json({ success: true, message: 'OTP verified successfully.' })
+  } catch (err) {
+    return c.json({ success: false, message: 'Error verifying OTP.' }, 500)
+  }
+})
 
 // API route for admission inquiry
 app.post('/api/admission-inquiry', async (c) => {

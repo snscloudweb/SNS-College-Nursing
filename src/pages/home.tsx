@@ -6,8 +6,8 @@ export const HomePage = () => {
     <section class="relative text-white py-24 lg:py-32 overflow-hidden">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
-            <img src="/static/images/home_hero.png" alt="SNS College of Nursing Campus" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
+            <img src="/assets/images/hero-nursing.jpg" alt="SNS College of Nursing Students" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/60"></div>
         </div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -18,15 +18,15 @@ export const HomePage = () => {
                         <span class="text-sm font-semibold tracking-wide">First Indian Institute to implement Design Thinking in Nursing</span>
                     </div>
                     
-                    <h1 class="text-5xl lg:text-7xl font-extrabold mb-6 leading-tight font-display">
-                        Empowering <br/>
-                        <span class="text-orange-500 text-6xl lg:text-8xl whitespace-nowrap">Caring Hands</span>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold mb-6 leading-tight font-display">
+                        Shaping the Future <br/>
+                        <span class="text-brand-pink">of Nursing Care</span>
                     </h1>
                     
-                    <div class="h-1 w-24 bg-orange-500 mb-8 rounded-full"></div>
+                    <div class="h-1 w-24 bg-brand-pink mb-8 rounded-full"></div>
 
                     <p class="text-xl lg:text-2xl mb-6 text-gray-200 leading-relaxed max-w-xl font-medium">
-                        Building <strong class="text-white underline decoration-orange-500 decoration-2">Clinical Excellence</strong> and an Entrepreneurial Mindset through our patented Design Thinking framework.
+                        India's First <strong class="text-white underline decoration-brand-pink decoration-2">Design Thinking</strong> Nursing College, merging world-class clinical excellence with an innovative healthcare mindset.
                     </p>
 
                     <p class="text-sm lg:text-base mb-8 text-gray-200 leading-relaxed max-w-xl">
@@ -206,7 +206,7 @@ export const HomePage = () => {
                 <!-- Primary Program: B.Sc Nursing -->
                 <div class="lg:col-span-2 group rounded-3xl overflow-hidden shadow-2xl hover:shadow-orange-500/20 transition duration-500 flex flex-col md:flex-row bg-white border border-gray-100">
                     <div class="md:w-1/2 h-72 md:h-auto overflow-hidden relative">
-                        <img src="/static/images/lab_hero.png" alt="Nursing Lab" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <img src="/assets/images/nursing-lab-1.jpg" alt="Nursing Lab" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
                         <div class="absolute top-4 left-4">
                             <span class="bg-orange-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">Most Popular</span>
                         </div>
